@@ -1,7 +1,7 @@
 
 import pytest
 
-from tickets.cleaner import clean_text
+from tickets.cleaning import clean_text
 
 
 @pytest.mark.parametrize(
@@ -63,5 +63,6 @@ def test_normalize_multilingual_text(text, expected):
         ("0611111111", "06******11"),
     ],
 )
+
 def test_mask_phones(phone, expected):
     assert mask_phones(phone) == expected

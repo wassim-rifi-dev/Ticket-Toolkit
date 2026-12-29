@@ -1,7 +1,7 @@
 
 import pytest
 
-from tickets.cleaning import clean_text
+from tickets.cleaning import clean, mask_phones
 
 
 @pytest.mark.parametrize(
@@ -40,7 +40,7 @@ from tickets.cleaning import clean_text
 )
 
 def test_clean_text(input_text, expected):
-    assert clean_text(input_text) == expected
+    assert clean(input_text) == expected
 
 @pytest.mark.parametrize(
     "text, expected",
@@ -53,7 +53,7 @@ def test_clean_text(input_text, expected):
 )
 
 def test_normalize_multilingual_text(text, expected):
-    assert normalize_text(text) == expected
+    assert clean(text) == expected
 
 @pytest.mark.parametrize(
     "phone, expected",

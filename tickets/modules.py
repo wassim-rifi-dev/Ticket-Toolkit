@@ -3,16 +3,16 @@ from enum import StrEnum
 from typing import Protocol
 
 class Category(StrEnum):
-    TECHNICAL = "technical"
+    SHIPPING = "shipping"
     BILLING = "billing"
     ACCOUNT = "account"
-    GENERAL = "general"
     OTHER = "other"
 
 class Priority(StrEnum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+    CRITICAL = "critical"
 
 @dataclass
 class Ticket:

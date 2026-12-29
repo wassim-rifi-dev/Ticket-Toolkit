@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Protocol
 
 class Category(StrEnum):
     TECHNICAL = "technical"
@@ -21,3 +22,6 @@ class Ticket:
     category: Category
     priority: Priority
 
+class Classifier(Protocol):
+    def classify(self, ticket: Ticket) -> Ticket:
+        ...

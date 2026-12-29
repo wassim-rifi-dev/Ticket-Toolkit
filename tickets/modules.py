@@ -17,10 +17,7 @@ class Priority(StrEnum):
 @dataclass
 class Ticket:
     id: str
-    subject: str
-    description: str
-    category: Category
-    priority: Priority
+    text: str
 
 class Classifier(Protocol):
     def classify(self, ticket: Ticket) -> Ticket:

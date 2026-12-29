@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from enum import StrEnum
 
 class Category(StrEnum):
@@ -11,3 +12,12 @@ class Priority(StrEnum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+
+@dataclass
+class Ticket:
+    id: str
+    subject: str
+    description: str
+    category: Category
+    priority: Priority
+

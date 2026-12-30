@@ -18,6 +18,7 @@ class Priority(StrEnum):
 class Ticket:
     id: int
     text: str
+
 @dataclass
 class Analysis:
     ticket_id: int

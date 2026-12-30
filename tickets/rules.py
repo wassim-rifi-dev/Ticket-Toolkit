@@ -1,4 +1,4 @@
-from models import Analysis
+from tickets.models import Analysis, Category, Priority
 
 KEYWORDS = {
     "fr": ["bonjour", "merci", "facture", "paiement"],
@@ -12,43 +12,46 @@ class RuleClassifier:
     def classify(self, text: str, ticket_id: int) -> Analysis:
         text_lower = text.lower()
 
-        language = "other"
-
-        for lang, words in KEYWORDS.items():
-            if any(word.lower() in text_lower for word in words):
-                language = lang
-                break
-
         if any(word in text_lower for word in [
-            "facture", "paiement", "invoice", "payment"
+            "facture", "paiement", "payment", "invoice",
+            "payer", "pay", "débit", "debited"
         ]):
-            category = "billing"
+            category = Category.BILLING
 
         elif any(word in text_lower for word in [
-            "erreur", "crash", "error", "bug"
+            "piraté", "pirate", "hacked", "compte", "account"
         ]):
-            category = "bug"
+            category = Category.ACCOUNT
+
+        elif any(word in text_lower for word in [
+            "livraison", "colis", "shipping", "delivery"
+        ]):
+            category = Category.SHIPPING
 
         else:
-            category = "other"
+            category = Category.OTHER
 
         if any(word in text_lower for word in [
-            "débité deux fois", "piraté", "hacked", "charged twice"
+            "débité deux fois",
+            "piraté",
+            "hacked",
+            "charged twice"
         ]):
-            priority = "CRITICAL"
+            priority = Priority.CRITICAL
 
         elif any(word in text_lower for word in [
             "urgent", "asap", "immédiatement"
         ]):
-            priority = "HIGH"
+            priority = Priority.HIGH
 
         elif any(word in text_lower for word in [
-            "problème", "erreur", "problem", "error"
+            "problème", "erreur", "problem",
+            "error", "crash", "échoué"
         ]):
-            priority = "MEDIUM"
+            priority = Priority.MEDIUM
 
         else:
-            priority = "LOW"
+            priority = Priority.LOW
 
         return Analysis(
             ticket_id=ticket_id,

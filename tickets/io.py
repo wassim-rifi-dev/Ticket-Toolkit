@@ -1,4 +1,4 @@
-import csv
+import csv, json
 
 def read_csv(path) :
     valid_tickets = []
@@ -18,3 +18,10 @@ def read_csv(path) :
         "valid_tickets": valid_tickets,
         "invalid_tickets": invalid_tickets
     }
+
+def write_jsonl(path, analyses):
+    with open(path, "w", encoding="utf-8") as f:
+        for analyse in analyses:
+            line = json.dumps(analyse, ensure_ascii=False)
+            
+            f.write(line + "\n")

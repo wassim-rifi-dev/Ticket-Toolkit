@@ -1,0 +1,20 @@
+import csv
+
+def read_csv(path) :
+    valid_tickets = []
+    invalid_tickets = []
+
+    with open(path, "r", encoding="utf-8") as f :
+        reader = csv.DictReader(f)
+
+        for ticket in reader :
+            if ticket.get("id") and ticket.get("text") and ticket["text"].strip():
+                valid_tickets.append(ticket)
+
+            else :
+                invalid_tickets.append(ticket)
+
+    return {
+        "valid_tickets": valid_tickets,
+        "invalid_tickets": invalid_tickets
+    }

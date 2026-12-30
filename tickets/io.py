@@ -23,5 +23,9 @@ def write_jsonl(path, analyses):
     with open(path, "w", encoding="utf-8") as f:
         for analyse in analyses:
             line = json.dumps(analyse, ensure_ascii=False)
-            
+
             f.write(line + "\n")
+
+def write_report(path, report):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)

@@ -1,13 +1,30 @@
+"""Enchaînement complet : lecture, nettoyage, classification, rapport."""
 
 import sys
 from pathlib import Path
 
 from tickets.io import read_csv, write_jsonl, write_report
 from tickets.cleaning import clean, mask_phones
+from tickets.models import Classifier
 from tickets.stats import build_report
 
 
-def run(csv_path, out_dir, classifier):
+def run(
+    csv_path: str | Path, out_dir: str | Path, classifier: Classifier
+) -> None:
+    """Analyse un CSV de tickets et écrit les résultats.
+
+    Produit results.jsonl et report.json dans out_dir, puis affiche un
+    résumé sur la sortie standard.
+
+    Args:
+        csv_path: CSV d'entrée avec les colonnes id et text.
+        out_dir: Dossier de sortie, créé si besoin.
+        classifier: Objet exposant classify(text=..., ticket_id=...).
+
+    Raises:
+        SystemExit: Code 1 si le fichier d'entrée n'existe pas.
+    """
 
     if not Path(csv_path).exists():
         print(f"Erreur : fichier introuvable : {csv_path}")

@@ -1,7 +1,24 @@
-import csv, json
-from dataclasses import asdict
+"""Lecture du CSV d'entrée et écriture des fichiers de sortie."""
 
-def read_csv(path) :
+import csv, json
+from collections.abc import Iterable
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+from tickets.models import Analysis
+
+def read_csv(path: str | Path) -> dict[str, list[dict[str, str]]]:
+    """Lit un CSV de tickets et sépare les lignes valides des invalides.
+
+    Args:
+        path: Chemin d'un CSV encodé en UTF-8, avec les colonnes id et text.
+
+    Returns:
+        Un dictionnaire avec les clés "valid_tickets" et "invalid_tickets".
+        Une ligne est invalide si id est vide ou absent, ou si text est
+        vide, absent ou composé uniquement d'espaces.
+    """
     valid_tickets = []
     invalid_tickets = []
 
@@ -20,7 +37,15 @@ def read_csv(path) :
         "invalid_tickets": invalid_tickets
     }
 
-def write_jsonl(path, analyses):
+def write_jsonl(path: Path, analyses: Iterable[Analysis]) -> None:
+    """Écrit une analyse par ligne au format JSON Lines.
+
+    Crée le dossier parent si besoin et écrase le fichier existant.
+
+    Args:
+        path: Fichier de sortie.
+        analyses: Instances de dataclass à sérialiser.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(path, "w", encoding="utf-8") as f:
@@ -29,7 +54,15 @@ def write_jsonl(path, analyses):
 
             f.write(line + "\n")
 
-def write_report(path, report):
+def write_report(path: Path, report: dict[str, Any]) -> None:
+    """Écrit le rapport en JSON indenté.
+
+    Crée le dossier parent si besoin et écrase le fichier existant.
+
+    Args:
+        path: Fichier de sortie.
+        report: Données sérialisables en JSON.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(path, "w", encoding="utf-8") as f:

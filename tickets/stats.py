@@ -2,16 +2,16 @@ from collections import Counter
 
 def build_report(tickets, ignored, invalid) :
     categories = Counter(
-        ticket["category"] for ticket in tickets
+        ticket.category for ticket in tickets
     )
 
     priorities = Counter(
-        ticket["priority"] for ticket in tickets
+        ticket.priority for ticket in tickets
     )
 
     critical_ids = [
         ticket["id"] for ticket in tickets 
-        if ticket["priority"] == "CRITICAL"
+        if ticket.priority == "CRITICAL"
     ]
 
     return{

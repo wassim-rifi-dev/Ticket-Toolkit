@@ -1,5 +1,5 @@
 import csv, json
-from pathlib import Path
+from dataclasses import asdict
 
 def read_csv(path) :
     valid_tickets = []
@@ -25,7 +25,7 @@ def write_jsonl(path, analyses):
 
     with open(path, "w", encoding="utf-8") as f:
         for analyse in analyses:
-            line = json.dumps(analyse, ensure_ascii=False)
+            line = json.dumps(asdict(analyse), ensure_ascii=False)
 
             f.write(line + "\n")
 

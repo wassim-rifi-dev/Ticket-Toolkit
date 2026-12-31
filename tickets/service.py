@@ -9,6 +9,8 @@ def run(csv_path, out_dir, classifier) :
         print(f"Erreur : fichier introuvable : {csv_path}")
         sys.exit(1)
 
+    print(f"Lecture de {csv_path} ...")
+
     data = read_csv(csv_path)
 
     valid_tickets = data["valid_tickets"]
@@ -39,5 +41,10 @@ def run(csv_path, out_dir, classifier) :
 
     report = build_report(tickets=analyses, ignored=ignored, invalid=invalid)
 
-    write_jsonl(path=out_dir, analyses=analyses)
-    write_report(path=out_dir, report=report)
+    out_dir = Path(out_dir)
+
+    result_path = out_dir / "results.json"
+    report_path = out_dir / "report.json"
+
+    write_jsonl(path=result_path, analyses=analyses)
+    write_report(path=report_path, report=report)

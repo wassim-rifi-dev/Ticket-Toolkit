@@ -1,10 +1,14 @@
+
 import sys
+from pathlib import Path
+
 from tickets.io import read_csv, write_jsonl, write_report
 from tickets.cleaning import clean, mask_phones
 from tickets.stats import build_report
-from pathlib import Path
 
-def run(csv_path, out_dir, classifier) :
+
+def run(csv_path, out_dir, classifier):
+
     if not Path(csv_path).exists():
         print(f"Erreur : fichier introuvable : {csv_path}")
         sys.exit(1)
@@ -16,15 +20,25 @@ def run(csv_path, out_dir, classifier) :
     valid_tickets = data["valid_tickets"]
     invalid_tickets = data["invalid_tickets"]
 
+    total = len(valid_tickets) + len(invalid_tickets)
+
     cleaned_tickets = []
+    ignored = 0
 
-    for ticket in valid_tickets :
-        text = ticket.get("text")
+    for ticket in valid_tickets:
+        text = ticket.get("text", "")
 
-        ticket["text"] = clean(text)
-        ticket["text"] = mask_phones(ticket["text"])
+        cleaned_text = clean(text)
+
+        if not cleaned_text or not cleaned_text.strip():
+            ignored += 1
+            continue
+
+        ticket["text"] = mask_phones(cleaned_text)
 
         cleaned_tickets.append(ticket)
+
+    invalid = len(invalid_tickets)
 
     analyses = []
 
@@ -36,15 +50,52 @@ def run(csv_path, out_dir, classifier) :
 
         analyses.append(analyse)
 
-    ignored = len(valid_tickets) - len(cleaned_tickets)
-    invalid = len(invalid_tickets)
-
-    report = build_report(tickets=analyses, ignored=ignored, invalid=invalid)
+    report = build_report(
+        tickets=analyses,
+        ignored=ignored,
+        invalid=invalid
+    )
 
     out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    result_path = out_dir / "results.json"
+    result_path = out_dir / "results.jsonl"
     report_path = out_dir / "report.json"
 
     write_jsonl(path=result_path, analyses=analyses)
     write_report(path=report_path, report=report)
+
+    print(
+        f"{total} lignes lues · "
+        f"{len(analyses)} analysées · "
+        f"{ignored} vide ignorée · "
+        f"{invalid} invalide"
+    )
+
+    categories = report["categories"]
+    priorities = report["priorities"]
+    critical_ids = report["critical_ids"]
+
+    print(
+        "Catégories : "
+        + " · ".join(
+            f"{name} {count}"
+            for name, count in categories.items()
+        )
+    )
+
+    print(
+        "Priorités  : "
+        + " · ".join(
+            f"{name} {count}"
+            for name, count in priorities.items()
+        )
+    )
+
+    print(
+        "Tickets CRITICAL : "
+        + ", ".join(critical_ids)
+    )
+
+    print(f"Écrit : {result_path} ({len(analyses)} lignes)")
+    print(f"Écrit : {report_path}")

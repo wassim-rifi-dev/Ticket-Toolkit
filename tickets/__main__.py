@@ -1,4 +1,8 @@
 import argparse
+from tickets.service import run
+from tickets.rules import RuleClassifier
+
+classifier = RuleClassifier()
 
 parser = argparse.ArgumentParser(
     prog="tickets",
@@ -29,9 +33,8 @@ analyze_parser.add_argument(
 def main() -> None:
     args = parser.parse_args()
 
-    print(f"Command: {args.command}")
-    print(f"CSV file: {args.csv}")
-    print(f"Output directory: {args.out}")
+    if args.cmd == "analyze":
+        run(args.csv, args.out, classifier)
 
 if __name__ == "__main__" :
     main()

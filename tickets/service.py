@@ -1,11 +1,8 @@
 from tickets.io import read_csv, write_jsonl, write_report
 from tickets.cleaning import clean, mask_phones
-from tickets.rules import RuleClassifier
 from tickets.stats import build_report
 
 def run(csv_path, out_dir, classifier) :
-    classifier = RuleClassifier()
-
     valid_tickets, invalid_tickets = read_csv(csv_path)
 
     cleaned_tickets = []

@@ -21,6 +21,9 @@ def read_csv(path) :
     }
 
 def write_jsonl(path, analyses):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
     with open(path, "w", encoding="utf-8") as f:
         for analyse in analyses:
             line = json.dumps(analyse, ensure_ascii=False)

@@ -1,15 +1,20 @@
 import json
+from dataclasses import dataclass
 
 from tickets.service import run
+
+@dataclass
+class FakeAnalysis:
+    ticket_id: str
+    category: str = "OTHER"
+    priority: str = "LOW"
 
 class FakeClassifier:
 
     def classify(self, text: str, ticket_id: str):
-        return {
-            "ticket_id": ticket_id,
-            "category": "OTHER",
-            "priority": "LOW"
-        }
+        return FakeAnalysis(
+            ticket_id=ticket_id
+        )
 
 def test_run_writes_two_files(tmp_path):
 

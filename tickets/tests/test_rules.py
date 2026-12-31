@@ -1,7 +1,6 @@
 from tickets.rules import RuleClassifier
 from tickets.models import Category, Priority
 
-
 def test_rule_classifier():
 
     classifier = RuleClassifier()

@@ -1,8 +1,6 @@
-
 import pytest
 
 from tickets.cleaning import clean, mask_phones
-
 
 @pytest.mark.parametrize(
     "input_text, expected",

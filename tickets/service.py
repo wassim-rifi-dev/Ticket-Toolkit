@@ -3,7 +3,10 @@ from tickets.cleaning import clean, mask_phones
 from tickets.stats import build_report
 
 def run(csv_path, out_dir, classifier) :
-    valid_tickets, invalid_tickets = read_csv(csv_path)
+    data = read_csv(csv_path)
+
+    valid_tickets = data["valid_tickets"]
+    invalid_tickets = data["invalid_tickets"]
 
     cleaned_tickets = []
 

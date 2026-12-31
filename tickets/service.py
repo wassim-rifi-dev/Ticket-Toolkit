@@ -1,8 +1,14 @@
+import sys
 from tickets.io import read_csv, write_jsonl, write_report
 from tickets.cleaning import clean, mask_phones
 from tickets.stats import build_report
+from pathlib import Path
 
 def run(csv_path, out_dir, classifier) :
+    if not Path(csv_path).exists():
+        print(f"Erreur : fichier introuvable : {csv_path}")
+        sys.exit(1)
+
     data = read_csv(csv_path)
 
     valid_tickets = data["valid_tickets"]

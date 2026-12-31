@@ -10,8 +10,8 @@ def build_report(tickets, ignored, invalid) :
     )
 
     critical_ids = [
-        ticket["id"] for ticket in tickets 
-        if ticket.priority == "CRITICAL"
+        ticket.ticket_id for ticket in tickets 
+        if ticket.priority == "critical"
     ]
 
     return{
